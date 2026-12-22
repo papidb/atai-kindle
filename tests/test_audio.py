@@ -19,3 +19,7 @@ def test_mplayer_slave_protocol(tmp_path):
 
 def test_audio_failure_paths():
     subprocess.run([LUAJIT, str(ROOT / "tests/audio_failure_paths.lua"), str(ROOT)], check=True, timeout=10)
+
+
+def test_librivox_helpers():
+    subprocess.run([LUAJIT, str(ROOT / "tests/librivox.lua"), str(ROOT)], check=True, timeout=10)

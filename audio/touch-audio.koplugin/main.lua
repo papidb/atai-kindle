@@ -5,6 +5,7 @@ local Device = require("device")
 local DataStorage = require("datastorage")
 local LuaSettings = require("luasettings")
 local util = require("util")
+local lfs = require("libs/libkoreader-lfs")
 local time = require("ui/time")
 local PluginShare = require("pluginshare")
 local directory = debug.getinfo(1, "S").source:sub(2):match("(.*/)")
@@ -65,7 +66,8 @@ function Player:choose()
     end
     local PathChooser = require("ui/widget/pathchooser")
     UIManager:show(PathChooser:new{
-        path = G_reader_settings:readSetting("home_dir") or "/mnt/us",
+        path = (lfs.attributes("/mnt/us/audiobooks", "mode") == "directory" and "/mnt/us/audiobooks")
+            or G_reader_settings:readSetting("home_dir") or "/mnt/us",
         select_file = true, select_directory = false,
         onConfirm = function(path)
             local ok, result, err = pcall(self.controller.open, self.controller, path)

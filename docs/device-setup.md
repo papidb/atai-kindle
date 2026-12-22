@@ -26,6 +26,10 @@ NiLuJe's snapshot files are on `storage.gra.cloud.ovh.net/.../mr-public/`. mobil
 - Audio: `touch-audio.koplugin` with Buck's K5 MPlayer in `koreader/plugins/`. Test files are in `/mnt/us/audiobooks/`; the KOReader file browser does not list audio files, so open them through Touch Audio → Open MP3 or M4B….
 - Backup of the first-run `settings.reader.lua`: `local/device-snapshots/` (ignored by Git).
 
+## LibriVox
+
+`audio/librivox.koplugin` (menu: search tab → LibriVox audiobooks) searches the Internet Archive collection `librivoxaudio` by title or creator, sorted by downloads. It prefers the chaptered M4B "Audiobook" files and falls back to the 64 kb/s MP3 sections. Files go to `/mnt/us/audiobooks` as `<Title> - <Author>.m4b`, or a `<Title> - <Author>/` folder for several parts. `fetch.lua` downloads in a separate KOReader LuaJIT process with KOReader's TLS stack, follows the archive.org redirect, writes `.part` files and resumes with HTTP Range. While it runs, the plugin keeps the device from suspending. Measured on the Kindle: a 22 MB file in 88 s (about 250 KB/s), downloader RSS under 3 MB, available memory never below 127 MB, checksum identical.
+
 ## Firmware facts found on the device
 
 | Fact | Effect | Handling |
@@ -34,6 +38,7 @@ NiLuJe's snapshot files are on `storage.gra.cloud.ovh.net/.../mr-public/`. mobil
 | Wi-Fi power management on (`AR6000`) | Device misses incoming ARP | Same patch runs `iwconfig wlan0 power off` |
 | BusyBox 1.17.1: no `grep -E`, no `pkill -P`, no `paste` | Stock SSH stop never signals dropbear; the toggle hangs | `extensions/2-atai-ssh-stop.lua` replaces `SSH:stopPlugin` |
 | `/mnt/us` is `fuse.fsp` | `mkfifo` fails there ("Could not create player FIFO") | Touch Audio puts its FIFO in `/tmp/touch-audio-run` on Kindle |
+| `/tmp` is `/var/tmp` on a 32 MB tmpfs shared with `/var` (RAM) | A 16 MB test download into `/tmp` filled `/var`; `cvm` hit the OOM killer and the Kindle framework restarted (kernel uptime unchanged) | Never write large files to `/tmp`; LibriVox downloads go to `/mnt/us/audiobooks`, only small status files use `/tmp` |
 | 3G modem link `ppp0` is up | Only host routes for two Amazon IPs; the default route is `wlan0` | None needed |
 | Audio: WM8962 codec, `audioServer`, GStreamer 0.10 with `mfw_mp3decoder`/`mfw_aacdecoder` | Speaker and headphone work through ALSA; the codec registers during MPlayer/GStreamer playback match Amazon's player | MPlayer software volume set to 100; quiet sources need a louder file |
 
