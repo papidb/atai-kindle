@@ -1,0 +1,18 @@
+{
+  "mplayer-k5": {
+    "url": "https://raw.githubusercontent.com/Bill13579/buck/68c48986bfca3baa8ad97ca611a7f27b1437b76f/buck-k5/bin/mplayer",
+    "sha256": "40e97fdf9937e2fdad56194d8d525fba1ade2babb57e9f42fe7fce6c2465fa45",
+    "bytes": 8588844,
+    "version_string": "MPlayer 1.0rc4-4.4.5",
+    "license": "MPlayer GPL; do not infer the embedded binary's license from Buck's repository license",
+    "evidence": "https://github.com/Bill13579/buck#introduction"
+  },
+  "ffmpeg-legacy": {
+    "url": "https://raw.githubusercontent.com/stradichenko/audiobook.koplugin/ddbbf60871c7750169463c118d622ca0f7d69e01/bin/ffmpeg-legacy",
+    "sha256": "359bc02a6b49124e7f66cf4b50baedc0afefbdc14e6c95fa8a5d0df3bf9f9259",
+    "bytes": 1750508,
+    "version": "7.0.2 (upstream build recipe)",
+    "build_recipe": "https://github.com/stradichenko/audiobook.koplugin/blob/v0.6.25/cross-build-ffmpeg-legacy.nix",
+    "note": "Research alternative, not bundled into the MPlayer prototype"
+  }
+}
