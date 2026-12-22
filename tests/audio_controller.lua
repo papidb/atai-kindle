@@ -80,3 +80,21 @@ disk_failure:tick()
 disk_failure:stop()
 assert(disk_failure.status == "stopped" and backend.stopped and disk_failure.error:find("disk full", 1, true))
 print("PASS save failure still stops playback")
+local finished_path = "/books/finished.mp3"
+local memory = {}
+function memory:load(file) return saved[file] end
+function memory:save(file, value) saved[file] = value end
+local finisher = Controller.new(backend, memory, function() return now end)
+assert(finisher:open(finished_path))
+backend.update = {position = 28.5, duration = 30}
+finisher:tick()
+backend.update = {ended = true}
+finisher:tick()
+assert(finisher.status == "stopped" and saved[finished_path].position == 28.5 and saved[finished_path].finished)
+assert(finisher:open(finished_path))
+assert(backend.started_args[2] == 0, "A finished book must play again from the start")
+backend.update = {position = 3}
+finisher:tick()
+finisher:stop()
+assert(saved[finished_path].position == 3 and not saved[finished_path].finished)
+print("PASS finished book restarts from the beginning")

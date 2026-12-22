@@ -19,7 +19,7 @@ function Backend:start(path, position, speed)
     self.offset, self.pending = 0, ""
     local cmd = table.concat({quote(self.binary), "-noconfig all -nolirc -noconsolecontrols -slave -quiet -identify -novideo -nocache",
         "-input", quote("file=" .. self.fifo), "-ao", quote(self.output),
-        "-af scaletempo=search=4 -volume 30 -speed", string.format("%.3f", speed),
+        "-af scaletempo=search=4 -volume 100 -speed", string.format("%.3f", speed),
         "-ss", string.format("%.3f", position), quote(path), ">", quote(self.log), "2>&1 & echo $!"}, " ")
     local handle = io.popen(cmd)
     if not handle then return false, "Could not launch player" end

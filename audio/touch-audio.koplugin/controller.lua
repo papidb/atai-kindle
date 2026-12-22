@@ -23,6 +23,9 @@ function Controller:open(path)
     end
     if type(saved) ~= "table" then saved = {} end
     self.path, self.position = path, finite(saved.position) and math.max(0, saved.position) or 0
+    -- A finished book keeps its final position on record but plays again from the start.
+    if saved.finished then self.position = 0 end
+    self.finished = false
     self.speed = finite(saved.speed) and math.max(0.75, math.min(2, saved.speed)) or 1
     self.confirmed, self.chapter, self.chapters, self.duration = false, nil, nil, nil
     self.error, self.deadline = nil, nil
@@ -38,7 +41,7 @@ end
 
 function Controller:checkpoint()
     if self.path and self.confirmed then
-        local ok, err = pcall(self.store.save, self.store, self.path, { position = self.position, speed = self.speed })
+        local ok, err = pcall(self.store.save, self.store, self.path, { position = self.position, speed = self.speed, finished = self.finished or nil })
         self.last_save = self.clock()
         if not ok then self.error = "Could not save progress: " .. tostring(err) end
         return ok
@@ -62,7 +65,8 @@ function Controller:tick()
         return
     end
     if update.ended then
-        -- Keep the final confirmed position; never silently reset a finished book.
+        -- Keep the final confirmed position and mark the book finished.
+        self.finished = true
         self:stop()
         return
     end

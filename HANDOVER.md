@@ -1,5 +1,7 @@
 # Kindle Touch handover
 
+> **Superseded 2026-12-22.** Work resumed at the owner's request; the Kindle is now jailbroken and runs KOReader. See [docs/device-setup.md](docs/device-setup.md). The text below records the state before that.
+
 **2026-12-22 — work stopped at the owner's request.** No further development, research, test runs or device changes are authorised by this handover. This summary uses existing records; no fresh device inspection was performed.
 
 ## Physical device: last verified state

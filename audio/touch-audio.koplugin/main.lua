@@ -23,7 +23,8 @@ function Player:init()
         settings:saveSetting("books", books)
         settings:flush()
     end
-    local run = DataStorage:getDataDir() .. "/touch-audio-run"
+    -- Kindle user storage (/mnt/us) is a FUSE filesystem that cannot hold FIFOs; /tmp is tmpfs.
+    local run = Device:isKindle() and "/tmp/touch-audio-run" or DataStorage:getDataDir() .. "/touch-audio-run"
     util.makePath(run)
     local binary = G_reader_settings:readSetting("touch_audio_mplayer") or directory .. "bin/mplayer"
     self.controller = Controller.new(Backend.new(binary, run), store, function() return time.to_number(time.now()) end)
@@ -72,14 +73,14 @@ function Player:choose()
             UIManager:unschedule(self.timer)
             self:updateAwake()
             UIManager:scheduleIn(2, self.timer)
-            self:notice("Playback requested. Initial volume is 30%. Reopen Touch Audio for controls.")
+            self:notice("Playing " .. (path:match("[^/]+$") or path) .. ".\nOpen Touch Audio again for pause, speed and chapters.")
         end,
     })
 end
 
 function Player:addToMainMenu(items)
     local c = self.controller
-    items.touch_audio = { text = "Touch Audio (prototype)", sub_item_table = {
+    items.touch_audio = { text = "Touch Audio (prototype)", sorting_hint = "tools", sub_item_table = {
         { text = "Open MP3 or M4B…", callback = function() self:choose() end },
         { text = "Playback status", callback = function()
             self:notice(string.format("%s\n%.1f seconds at %.2fx\nChapter %s of %s%s", c.status, c.position, c.speed,
