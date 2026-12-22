@@ -109,14 +109,14 @@ if phase == "write" then
         local incoming = runtime .. "/incoming.epub"
         local received
         assert(browser:downloadFile(incoming, os.getenv("ATAI_CATALOG") .. "/books/voyage.epub", nil, nil, function(file) received = file end))
-        assert(received == library .. "/Test Author/A Test Voyage.epub", received)
+        assert(received == library .. "/A Test Voyage - Test Author.epub", received)
         assert(lfs.attributes(received, "mode") == "file")
         assert(not lfs.attributes(incoming))
         assert(readfile(received) == readfile(fixtures .. "/voyage.epub"))
         local pdf_incoming = runtime .. "/incoming.pdf"
         local pdf_received
         assert(browser:downloadFile(pdf_incoming, os.getenv("ATAI_CATALOG") .. "/books/rendering.pdf", nil, nil, function(file) pdf_received = file end))
-        assert(pdf_received == library .. "/Test Author/Rendering Test.pdf", pdf_received)
+        assert(pdf_received == library .. "/Rendering Test - Test Author.pdf", pdf_received)
         assert(readfile(pdf_received) == readfile(fixtures .. "/rendering.pdf"))
         assert(not ffiUtil.copyFile(fixtures .. "/voyage.epub", incoming))
         local unchanged, reason = organiser.organise(incoming, library)

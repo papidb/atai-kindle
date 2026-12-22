@@ -17,10 +17,12 @@ NiLuJe's snapshot files are on `storage.gra.cloud.ovh.net/.../mr-public/`. mobil
 
 ## KOReader configuration on the device
 
-- `home_dir`, `download_dir` and `atai_library_root`: `/mnt/us/documents`. OPDS downloads are filed into `Author/Title` by `extensions/2-atai-organise-downloads.lua` + `organiser.lua` (installed in `koreader/patches/`).
+- `home_dir`, `download_dir` and `atai_library_root`: `/mnt/us/documents`. OPDS downloads are renamed to `<Title> - <Author>.<ext>` directly in `documents` by `extensions/2-atai-organise-downloads.lua` + `organiser.lua` (installed in `koreader/patches/`).
 - OPDS catalogues: Standard Ebooks and Project Gutenberg. Both returned HTTP 200 from the Kindle through KOReader's own TLS stack.
 - Sleep screen: book cover, no message.
 - SSH: `SSH_autostart` and `SSH_key_only_auth` on. Key in `koreader/settings/SSH/authorized_keys`. Port 2222.
+- Z-Library plugin v1.0.72 (`zlibrary_plugin_v1.0.72.zip`, SHA-256 `653cce5a…6ce6d`, AGPL-3.0): downloads to `/mnt/us/documents` with author folders off; it names files `<Title> - <Author>.<ext>` itself. Credentials are entered on the device only.
+- Library layout: flat. The 17 books that calibre had filed in author folders were moved to `documents/` with their Amazon `.sdr` sidecars (names unchanged except ` - Unknown` removed), and 47 macOS `._*` AppleDouble files were deleted.
 - Audio: `touch-audio.koplugin` with Buck's K5 MPlayer in `koreader/plugins/`. Test files are in `/mnt/us/audiobooks/`; the KOReader file browser does not list audio files, so open them through Touch Audio → Open MP3 or M4B….
 - Backup of the first-run `settings.reader.lua`: `local/device-snapshots/` (ignored by Git).
 

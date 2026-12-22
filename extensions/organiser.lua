@@ -1,4 +1,5 @@
 -- Organise freshly downloaded files only. Never move a book with existing sidecars.
+-- New EPUB/PDF downloads are renamed to <root>/<Title> - <Author>.<ext>.
 local lfs = require("libs/libkoreader-lfs")
 local Registry = require("document/documentregistry")
 local util = require("util")
@@ -28,15 +29,17 @@ function M.organise(file, root)
     if not ok then return file, "metadata error" end
     local author = M.component(props.authors, "Unknown author")
     local title = M.component(props.title, "Untitled")
-    -- Limit the component size in bytes without splitting UTF-8 code points.
-    local function shorten(s)
-        if #s <= 100 then return s end
-        s = s:sub(1, 100)
-        return s:gsub("[\194-\244][\128-\191]*$", "")
+    -- Limit the name size in bytes without splitting UTF-8 code points.
+    local function shorten(s, limit)
+        if #s <= limit then return s end
+        s = s:sub(1, limit)
+        return (s:gsub("[\194-\244][\128-\191]*$", ""))
     end
-    local directory = root .. "/" .. shorten(author)
-    util.makePath(directory)
-    local destination = directory .. "/" .. shorten(title) .. "." .. extension
+    -- Flat layout: <root>/<Title> - <Author>.<ext>. A title is easier to find than an author folder.
+    local name = shorten(title, 150) .. " - " .. shorten(author, 80)
+    if author == "Unknown author" then name = shorten(title, 200) end
+    util.makePath(root)
+    local destination = root .. "/" .. name .. "." .. extension
     if destination == file then return file, "already organised" end
     if lfs.symlinkattributes(destination) then return file, "destination exists" end
     local moved, err = os.rename(file, destination)
